@@ -1,0 +1,27 @@
+xtrace log默认情况下输出至stdout; stderr; 但是可以通过环境变量XTRACE_FOOT_LOG重定向。示例
+	export XTRACE_FOOT_LOG=/tmp/d.log  //将xtrace log redirect到/tmp/d.log
+export XTRACE_FOOT_LOG=/dev/null  //将xtrace log redirect到/dev/null
+
+什么情况下需要重定向xtrace log：
+
+Ask 1:
+你好，在项目中打算用您的xtrace来优化一些性能问题。
+可执行文件在运行时是一个守护进程，应该是用到README.md里说的so模式
+但是我没找到更多的使用说明，可否简单说一下so模式的使用方法？
+谢谢 :)
+
+Answer 1:
+假设你的daemon so 的名字为d.so, 对应的源代码是d.c; 现在要做如下:
+1. 对源代码.d.c 生成xtrace调试信息:  xtrace -o d.c
+2. 重新编译 d.so
+3. xtrace 默认情况下是将信息输出到stdout； 如果你的程序对stdout做的redirect， 那么忽略这一步； 如果没有，需要设个环境变量来redirect; 假设要redirect到/tmp/d.log: 则设置：export XTRACE_FOOT_LOG=/tmp/d.log
+4. 重新运行程序，查看log文件。
+
+
+Ask 2:
+如果so 是由多个c文件编译出来的
+是要xtrace -o a.c, xtrace -o b.c,xtrace -o d.c，
+就是说d.so所依赖的c文件都用xtrace -o一遍吗？
+
+Answer 2:
+不一定，根据优化的需要。假如只需要a.c中的代码做优化，则只需要xtrace -o. A.c
