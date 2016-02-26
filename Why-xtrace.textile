@@ -35,7 +35,6 @@ xtrace示例
 代码
 
 示例程序xdump.c:(该代码在源代码中xdemo目录)：
-`#include
 BEGIN=======================================================
 #include <stdio.h>
 
@@ -79,7 +78,7 @@ Floating point exception (core dumped)
 程序的执行路径如下: main -> fun -> main
 程序的性能瓶颈在函数fun， 文件第11行，本处执行用了时间：2s 性能瓶颈代码：sleep( 2 );
 程序在第19行第二次循环后产生异常。 所以dump.c在第20行，for循环执行第二次循环时候，程序出现异常。
-`
+
 
 
 
